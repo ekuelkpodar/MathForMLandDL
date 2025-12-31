@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mathematics for ML/DL{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-square-root-alt"></i>
+                    <span>ML Math</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/modules" class="nav-link"><i class="fas fa-book"></i> Modules</a></li>
+                <li><a href="/visualizations" class="nav-link"><i class="fas fa-chart-line"></i> Visualizations</a></li>
+                <li><a href="/exercises" class="nav-link"><i class="fas fa-code"></i> Exercises</a></li>
+                <li><a href="/playground" class="nav-link"><i class="fas fa-play-circle"></i> Playground</a></li>
+                <li><a href="/quick-reference" class="nav-link"><i class="fas fa-bookmark"></i> Quick Ref</a></li>
+                <li><a href="/progress" class="nav-link"><i class="fas fa-chart-bar"></i> Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Mathematics for ML/DL | Deep Learning from First Principles</p>
+            <p>
+                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

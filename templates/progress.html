@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - ML Math{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">
+        <i class="fas fa-chart-bar"></i> Learning Progress
+    </h1>
+
+    <div class="markdown-content">
+        {{ progress_html | safe }}
+    </div>
+</div>
+{% endblock %}

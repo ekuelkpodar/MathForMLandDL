@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Modules - ML Math{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">
+        <i class="fas fa-book"></i> Learning Modules
+    </h1>
+
+    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.1rem;">
+        Comprehensive curriculum from first principles to advanced topics
+    </p>
+
+    <div class="modules-container">
+        {% for module_name, module_data in modules.items() %}
+        <div class="module-section">
+            <div class="module-header {% if module_data.status == 'completed' %}completed{% elif module_data.status == 'in_progress' %}in-progress{% endif %}">
+                <h2>
+                    {% if module_data.status == 'completed' %}
+                    <i class="fas fa-check-circle"></i>
+                    {% elif module_data.status == 'in_progress' %}
+                    <i class="fas fa-spinner"></i>
+                    {% else %}
+                    <i class="fas fa-circle"></i>
+                    {% endif %}
+                    {{ module_name }}
+                </h2>
+                <span class="status-badge {{ module_data.status }}">
+                    {{ module_data.status.replace('_', ' ').title() }}
+                </span>
+            </div>
+
+            <div class="sections-list">
+                {% for section in module_data.sections %}
+                <a href="/module/{{ section.id }}" class="section-item {% if section.status == 'completed' %}completed{% endif %}">
+                    <div class="section-number">{{ section.id }}</div>
+                    <div class="section-content">
+                        <h4>{{ section.title }}</h4>
+                        {% if section.status == 'completed' %}
+                        <span class="section-badge completed">
+                            <i class="fas fa-check"></i> Completed
+                        </span>
+                        {% elif section.status == 'in_progress' %}
+                        <span class="section-badge in-progress">
+                            <i class="fas fa-spinner"></i> In Progress
+                        </span>
+                        {% else %}
+                        <span class="section-badge pending">
+                            <i class="fas fa-lock"></i> Locked
+                        </span>
+                        {% endif %}
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+.modules-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.module-section {
+    background: var(--card-bg);
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.module-header {
+    padding: 1.5rem 2rem;
+    background: linear-gradient(135deg, var(--darker-bg) 0%, var(--card-bg) 100%);
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.module-header.completed {
+    border-bottom-color: var(--success-color);
+}
+
+.module-header.in-progress {
+    border-bottom-color: var(--warning-color);
+}
+
+.module-header h2 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.completed {
+    background: var(--success-color);
+    color: white;
+}
+
+.status-badge.in_progress {
+    background: var(--warning-color);
+    color: white;
+}
+
+.status-badge.pending {
+    background: var(--border-color);
+    color: var(--text-secondary);
+}
+
+.sections-list {
+    padding: 1rem;
+}
+
+.section-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem;
+    margin: 0.5rem 0;
+    background: var(--darker-bg);
+    border-radius: 0.75rem;
+    text-decoration: none;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.section-item:hover {
+    transform: translateX(10px);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 8px rgba(59, 130, 246, 0.2);
+}
+
+.section-item.completed {
+    border-left: 4px solid var(--success-color);
+}
+
+.section-number {
+    background: var(--primary-color);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.section-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-content h4 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.section-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.section-badge.completed {
+    background: var(--success-color);
+    color: white;
+}
+
+.section-badge.in-progress {
+    background: var(--warning-color);
+    color: white;
+}
+
+.section-badge.pending {
+    background: var(--border-color);
+    color: var(--text-secondary);
+}
+</style>
+{% endblock %}

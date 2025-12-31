@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}{{ filename }} - ML Math{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="exercise-view">
+        <h1 class="section-title">
+            <i class="fas fa-code"></i> {{ filename.replace('.py', '').replace('_', ' ').title() }}
+        </h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('exercise')">
+                <i class="fas fa-tasks"></i> Exercise
+            </button>
+            <button class="tab-btn" onclick="showTab('solution')">
+                <i class="fas fa-check-circle"></i> Solution
+            </button>
+        </div>
+
+        <div id="exercise-tab" class="tab-content active">
+            <pre><code class="language-python">{{ exercise_code }}</code></pre>
+        </div>
+
+        <div id="solution-tab" class="tab-content">
+            {% if solution_code %}
+            <pre><code class="language-python">{{ solution_code }}</code></pre>
+            {% else %}
+            <p style="text-align: center; color: var(--text-secondary); padding: 3rem;">
+                Solution not yet available
+            </p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.exercise-view {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tabs {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    padding: 1rem 2rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    color: var(--primary-color);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+</style>
+
+<script>
+function showTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    // Show selected tab
+    document.getElementById(tabName + '-tab').classList.add('active');
+    event.target.closest('.tab-btn').classList.add('active');
+}
+
+// Syntax highlighting
+document.addEventListener('DOMContentLoaded', () => {
+    hljs.highlightAll();
+});
+</script>
+{% endblock %}

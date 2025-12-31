@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Quick Reference - ML Math{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">
+        <i class="fas fa-bookmark"></i> Quick Reference
+    </h1>
+
+    <div class="markdown-content">
+        {{ ref_html | safe }}
+    </div>
+</div>
+{% endblock %}
