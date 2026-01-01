@@ -242,3 +242,4 @@ Track your journey in [`notes/progress.md`](notes/progress.md)
 
 Let's master the math that powers modern AI! 🚀
 # MathForMLandDL
+# MathForMLandDL
