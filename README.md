@@ -241,3 +241,4 @@ Track your journey in [`notes/progress.md`](notes/progress.md)
 **Remember:** Mathematics is not about memorization—it's about understanding WHY things work. Every formula tells a story. Every theorem solves a problem. Your goal is to see the structure, not just the symbols.
 
 Let's master the math that powers modern AI! 🚀
+# MathForMLandDL
